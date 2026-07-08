@@ -1,0 +1,152 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+
+const projects = [
+  {
+    id: 1,
+    title: "E-Commerce Platform",
+    desc: "A full-featured online store with cart, checkout, and payment integration.",
+    tags: ["Next.js", "Stripe", "Prisma"],
+    slug: "ecommerce-platform",
+    gradient: "from-blue-500/20 via-blue-500/10 to-transparent",
+  },
+  {
+    id: 2,
+    title: "Task Management App",
+    desc: "A collaborative task management tool with real-time updates and team features.",
+    tags: ["React", "Node.js", "Socket.io"],
+    slug: "task-management-app",
+    gradient: "from-purple-500/20 via-purple-500/10 to-transparent",
+  },
+  {
+    id: 3,
+    title: "Weather Dashboard",
+    desc: "A beautiful weather dashboard with location-based forecasts and interactive charts.",
+    tags: ["Vue.js", "API", "Charts"],
+    slug: "weather-dashboard",
+    gradient: "from-pink-500/20 via-pink-500/10 to-transparent",
+  },
+  {
+    id: 4,
+    title: "AI Chat Interface",
+    desc: "Modern chat interface for AI models with streaming and Markdown support.",
+    tags: ["React", "AI/ML", "Stream"],
+    slug: "ai-chat-interface",
+    gradient: "from-green-500/20 via-green-500/10 to-transparent",
+  },
+  {
+    id: 5,
+    title: "Portfolio Generator",
+    desc: "CLI tool that generates beautiful portfolio sites from a JSON config.",
+    tags: ["Node.js", "CLI", "Templates"],
+    slug: "portfolio-generator",
+    gradient: "from-yellow-500/20 via-yellow-500/10 to-transparent",
+  },
+  {
+    id: 6,
+    title: "Real-Time Dashboard",
+    desc: "Live monitoring dashboard with WebSocket data and interactive charts.",
+    tags: ["Next.js", "WebSocket", "D3.js"],
+    slug: "realtime-dashboard",
+    gradient: "from-cyan-500/20 via-cyan-500/10 to-transparent",
+  },
+];
+
+export default function ProjectsPage() {
+  const [search, setSearch] = useState("");
+
+  const filtered = projects.filter(
+    (p) =>
+      p.title.toLowerCase().includes(search.toLowerCase()) ||
+      p.tags.some((t) => t.toLowerCase().includes(search.toLowerCase()))
+  );
+
+  return (
+    <div className="pt-16">
+      {/* Hero */}
+      <section className="relative min-h-[40vh] flex items-center justify-center">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <span className="text-xs text-white/30 uppercase tracking-widest">
+            Portfolio
+          </span>
+          <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight">
+            My <span className="gradient-text">Projects</span>
+          </h1>
+          <p className="mt-6 text-white/40 max-w-lg mx-auto">
+            A collection of things I have built and contributed to.
+          </p>
+        </div>
+      </section>
+
+      {/* Search */}
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="max-w-sm">
+          <input
+            type="text"
+            placeholder="Search projects..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full px-4 py-2.5 bg-white/[0.04] border border-white/10 rounded-xl text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-white/20 transition-colors"
+          />
+        </div>
+      </div>
+
+      {/* Grid */}
+      <div className="max-w-7xl mx-auto px-6 pb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filtered.map((project) => (
+            <Link
+              key={project.id}
+              href={`/projects/${project.slug}`}
+              className="group card-card relative overflow-hidden"
+            >
+              <div
+                className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+              />
+              <div className="relative z-10">
+                <div
+                  className="aspect-[4/3] rounded-xl mb-5 flex items-center justify-center overflow-hidden border border-white/5"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(59,130,246,0.1) 50%, rgba(236,72,153,0.05) 100%)",
+                  }}
+                >
+                  <span className="text-3xl opacity-20 group-hover:opacity-40 transition-opacity">
+                    🚀
+                  </span>
+                </div>
+                <h3 className="text-lg font-medium">
+                  {project.title}
+                  <span className="inline-block ml-2 opacity-0 group-hover:opacity-100 transition-opacity text-white/40">
+                    →
+                  </span>
+                </h3>
+                <p className="mt-2 text-sm text-white/40 line-clamp-2">
+                  {project.desc}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[11px] px-2.5 py-1 rounded-full border border-white/10 text-white/40"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="text-center py-20 text-white/20 text-sm">
+            No projects found matching your search.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
